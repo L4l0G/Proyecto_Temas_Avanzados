@@ -87,9 +87,23 @@ Los ejecutables quedan en `agente\dist\`, que no se sube al repositorio.
 
 ## Despliegue
 
-`django/Procfile` corre las migraciones y `collectstatic` en cada despliegue, y luego levanta `gunicorn`. En el servidor hay que definir como variables de entorno:
+El sistema corre en Render, con la base de datos en un proyecto de Supabase exclusivo para producción.
 
+Configuración del servicio en Render:
+
+| Campo | Valor |
+|---|---|
+| Root Directory | `django` |
+| Build Command | `bash build.sh` |
+| Start Command | `gunicorn sistemamonitoreo.wsgi --log-file -` |
+
+`django/build.sh` instala las dependencias, publica los archivos estáticos, aplica las migraciones y crea el primer administrador en cada despliegue. (Render no ejecuta la línea `release:` de un Procfile.)
+
+Variables de entorno del servicio:
+
+- `PYTHON_VERSION=3.14`
 - `DJANGO_SECRET_KEY`: una clave exclusiva de producción. Sin ella, el sistema no arranca.
 - `DJANGO_DEBUG=False`
-- `DJANGO_ALLOWED_HOSTS`: el dominio del sitio.
-- `DATABASE_URL`: la base de producción. No uses la de desarrollo de nadie.
+- `DJANGO_ALLOWED_HOSTS`: el dominio del sitio (por ejemplo, `mi-servicio.onrender.com`).
+- `DATABASE_URL`: la cadena del Session pooler del proyecto de producción en Supabase, con `?sslmode=require` al final. No uses la de desarrollo de nadie.
+- `DJANGO_SUPERUSER_USERNAME` y `DJANGO_SUPERUSER_PASSWORD`: el primer administrador. Después de crearlo se pueden borrar.

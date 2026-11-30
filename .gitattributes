@@ -1,0 +1,2 @@
+# Los scripts que ejecuta Render (Linux) deben conservar saltos de línea LF aunque se editen en Windows.
+*.sh text eol=lf
