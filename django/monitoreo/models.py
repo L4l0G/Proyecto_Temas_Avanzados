@@ -26,7 +26,6 @@ PROGRAMAS_DETENIBLES = [
     ("POWERPNT.EXE", "PowerPoint"),
     ("EXCEL.EXE", "Excel"),
     ("WINWORD.EXE", "Word"),
-    ("CyberCafe.Client", "CyberCafe"),
 ]
 
 

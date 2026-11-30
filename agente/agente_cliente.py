@@ -26,7 +26,7 @@ INTERVALO_MINUTOS_POR_DEFECTO = 1
 
 # Misma lista que PROGRAMAS_DETENIBLES en el servidor (django/monitoreo/models.py). El agente corre como SYSTEM,
 # así que la repite: aunque el servidor (o alguien que lo suplante) pida cerrar otro programa, no lo cierra.
-PROGRAMAS_DETENIBLES = {"brave.exe", "msedge.exe", "powerpnt.exe", "excel.exe", "winword.exe", "cybercafe.client"}
+PROGRAMAS_DETENIBLES = {"brave.exe", "msedge.exe", "powerpnt.exe", "excel.exe", "winword.exe"}
 
 # CREATE_NO_WINDOW evita que se abra una consola negra al llamar a schtasks desde el .exe compilado con --noconsole.
 CREATE_NO_WINDOW = 0x08000000

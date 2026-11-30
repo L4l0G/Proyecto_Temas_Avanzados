@@ -42,7 +42,7 @@ Aplicación web en la nube para que el personal técnico de una organización vi
 | Alerta de disco lleno | 85 % o más |
 | Equipo sin respuesta | más de 3 minutos sin reportar (alerta crítica) |
 | Conservación del historial | 30 días |
-| Programas que se pueden detener | Brave, Microsoft Edge, PowerPoint, Excel, Word y CyberCafe |
+| Programas que se pueden detener | Brave, Microsoft Edge, PowerPoint, Excel y Word |
 
 Mientras una alerta no se atienda, no se crea otra igual para el mismo equipo. Un equipo en mantenimiento no genera alertas de "sin respuesta".
 
