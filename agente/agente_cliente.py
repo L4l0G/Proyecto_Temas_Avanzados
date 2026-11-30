@@ -16,7 +16,9 @@ else:
 
 CONFIG_PATH = BASE_DIR / "config_agente.json"
 LOG_PATH = BASE_DIR / "agente.log"
-SERVIDOR_BASE_POR_DEFECTO = "http://127.0.0.1:8000"
+# Dirección del sistema en producción; el asistente la propone y se puede cambiar (por ejemplo, a
+# http://127.0.0.1:8000 para probar con el servidor local).
+SERVIDOR_BASE_POR_DEFECTO = "https://proyecto-temas-avanzados.onrender.com"
 NOMBRE_AGENTE = "Agente de Monitoreo"
 NOMBRE_TAREA = NOMBRE_AGENTE
 NOMBRE_EXE_AGENTE = "AgenteMonitoreo.exe"

@@ -60,8 +60,8 @@ Los botones de cada acción solo se muestran a quien tiene el permiso, y el serv
 ### Agregar un equipo
 
 1. En el panel de administración, agrega el equipo en **Equipos** y, con la acción **Generar código de emparejamiento**, obtén un código de 6 caracteres.
-2. En la computadora, ejecuta `AgenteMonitoreo.exe` como administrador.
-3. En el asistente, escribe la dirección del servidor (`https://…`), pulsa **Conectar**, elige el equipo y escribe el código.
+2. Descarga `AgenteMonitoreo.exe` y `DesinstalarAgente.exe` de la [última versión publicada](https://github.com/L4l0G/Proyecto_Temas_Avanzados/releases/latest), cópialos a una carpeta protegida de la computadora (por ejemplo, dentro de *Archivos de programa*) y ejecuta `AgenteMonitoreo.exe` como administrador.
+3. En el asistente, confirma la dirección del servidor (ya trae la de producción), pulsa **Conectar**, elige el equipo y escribe el código.
 4. El agente recibe su token, crea la tarea programada y envía su primer reporte. El equipo aparece en el tablero.
 
 Para quitarlo, ejecuta `DesinstalarAgente.exe` como administrador: borra la tarea programada, la configuración y el registro del agente.
@@ -167,7 +167,13 @@ Desde la carpeta `agente`:
 ..\.venv\Scripts\pyinstaller.exe DesinstalarAgente.spec
 ```
 
-Los ejecutables quedan en `agente\dist\`, que no se sube al repositorio. Instálalos en una carpeta protegida (por ejemplo, dentro de *Archivos de programa*), porque el agente corre como SYSTEM.
+Los ejecutables quedan en `agente\dist\`, que no se sube al repositorio: se publican como archivos de una versión en **Releases** de GitHub, junto con su hash SHA-256. Instálalos en una carpeta protegida (por ejemplo, dentro de *Archivos de programa*), porque el agente corre como SYSTEM.
+
+Para comprobar que un ejecutable descargado no fue alterado, compara su hash con el de la versión publicada:
+
+```powershell
+Get-FileHash .\AgenteMonitoreo.exe -Algorithm SHA256
+```
 
 ## Reglas del equipo
 
